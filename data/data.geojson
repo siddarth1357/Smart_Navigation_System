@@ -1,55 +1,175 @@
 {
-  "type": "FeatureCollection",
-  "features": [
+  "nodes": [
     {
-      "type": "Feature",
-      "properties": { "name": "Marina Beach" },
-      "geometry": { "type": "Point", "coordinates": [80.2837, 13.0542] }
+      "id": "n1",
+      "name": "Marina Beach Start",
+      "lat": 13.0512,
+      "lng": 80.2823,
+      "type": "road_point"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "Chennai Central" },
-      "geometry": { "type": "Point", "coordinates": [80.2718, 13.0760] }
+      "id": "n2",
+      "name": "Kamraj Salai & Santhome High Rd",
+      "lat": 13.0521,
+      "lng": 80.2815,
+      "type": "intersection"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "T Nagar" },
-      "geometry": { "type": "Point", "coordinates": [80.2341, 13.0418] }
+      "id": "n3",
+      "name": "Santhome Cathedral",
+      "lat": 13.0543,
+      "lng": 80.2801,
+      "type": "road_point"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "Kapaleeshwarar Temple" },
-      "geometry": { "type": "Point", "coordinates": [80.2699, 13.0337] }
+      "id": "n4",
+      "name": "Luz Church Road Start",
+      "lat": 13.0587,
+      "lng": 80.2784,
+      "type": "intersection"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "Guindy National Park" },
-      "geometry": { "type": "Point", "coordinates": [80.2293, 13.0036] }
+      "id": "n5",
+      "name": "Mylapore Tank Rd",
+      "lat": 13.0624,
+      "lng": 80.2768,
+      "type": "road_point"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "IIT Madras" },
-      "geometry": { "type": "Point", "coordinates": [80.2336, 12.9915] }
+      "id": "n6",
+      "name": "Kutchery Road",
+      "lat": 13.0672,
+      "lng": 80.2741,
+      "type": "road_point"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "Phoenix Marketcity" },
-      "geometry": { "type": "Point", "coordinates": [80.2168, 12.9914] }
+      "id": "n7",
+      "name": "Fort St George Entrance",
+      "lat": 13.0796,
+      "lng": 80.2870,
+      "type": "landmark"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "Fort St. George" },
-      "geometry": { "type": "Point", "coordinates": [80.2855, 13.0745] }
+      "id": "n8",
+      "name": "Rajaji Salai & SBI Junction",
+      "lat": 13.0815,
+      "lng": 80.2842,
+      "type": "intersection"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "Valluvar Kottam" },
-      "geometry": { "type": "Point", "coordinates": [80.2384, 13.0526] }
+      "id": "n9",
+      "name": "Chennai Central Main Entrance",
+      "lat": 13.0827,
+      "lng": 80.2707,
+      "type": "landmark"
     },
     {
-      "type": "Feature",
-      "properties": { "name": "Besant Nagar Beach" },
-      "geometry": { "type": "Point", "coordinates": [80.2724, 12.9995] }
+      "id": "n10",
+      "name": "Broadway Junction",
+      "lat": 13.0834,
+      "lng": 80.2753,
+      "type": "intersection"
+    },
+    {
+      "id": "n11",
+      "name": "Poonamallee High Rd Start",
+      "lat": 13.0818,
+      "lng": 80.2721,
+      "type": "intersection"
+    },
+    {
+      "id": "n12",
+      "name": "EVR Periyar Salai Junction",
+      "lat": 13.0801,
+      "lng": 80.2634,
+      "type": "intersection"
+    },
+    {
+      "id": "n13",
+      "name": "Egmore Station Entrance",
+      "lat": 13.0793,
+      "lng": 80.2590,
+      "type": "landmark"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "weight": 0.3,
+      "road_name": "Kamraj Salai"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "weight": 0.4,
+      "road_name": "Santhome High Road"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "weight": 0.6,
+      "road_name": "Santhome High Road"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "weight": 0.5,
+      "road_name": "Luz Church Road"
+    },
+    {
+      "from": "n5",
+      "to": "n6",
+      "weight": 0.7,
+      "road_name": "Mylapore Tank Road"
+    },
+    {
+      "from": "n6",
+      "to": "n7",
+      "weight": 1.8,
+      "road_name": "Kutchery Road"
+    },
+    {
+      "from": "n7",
+      "to": "n8",
+      "weight": 0.4,
+      "road_name": "Rajaji Salai"
+    },
+    {
+      "from": "n8",
+      "to": "n10",
+      "weight": 1.1,
+      "road_name": "Rajaji Salai"
+    },
+    {
+      "from": "n10",
+      "to": "n11",
+      "weight": 0.5,
+      "road_name": "Broadway"
+    },
+    {
+      "from": "n11",
+      "to": "n9",
+      "weight": 0.3,
+      "road_name": "Poonamallee High Road"
+    },
+    {
+      "from": "n11",
+      "to": "n12",
+      "weight": 1.2,
+      "road_name": "Poonamallee High Road"
+    },
+    {
+      "from": "n12",
+      "to": "n13",
+      "weight": 0.6,
+      "road_name": "Poonamallee High Road"
+    },
+    {
+      "from": "n4",
+      "to": "n12",
+      "weight": 2.8,
+      "road_name": "Alternate Route via Cathedral Road"
     }
   ]
 }

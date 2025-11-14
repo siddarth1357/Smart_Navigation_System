@@ -1,16 +1,16 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>Smart Chennai Navigation System</title>
     <link rel="stylesheet" href="css/styles.css" />
     <!-- Leaflet CSS -->
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-  crossorigin=""
-/>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
     <style>
       body {
         margin: 0;
@@ -21,8 +21,6 @@
       #map {
         width: 100%;
         height: 100vh;
-        background: url("chennai-map.png") no-repeat center center;
-        background-size: cover;
         position: relative;
       }
 
@@ -31,10 +29,42 @@
         top: 10px;
         left: 10px;
         background: white;
-        padding: 10px;
+        padding: 15px;
         z-index: 1000;
         border-radius: 5px;
         box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        width: 300px;
+      }
+
+      .ai-controls {
+        margin: 10px 0;
+        padding: 10px;
+        background: #f5f5f5;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+      }
+
+      label {
+        display: block;
+        margin: 8px 0;
+      }
+
+      select, button {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+      }
+
+      button {
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #0056b3;
       }
     </style>
   </head>
@@ -56,7 +86,8 @@
           <option value="">Choose an algorithm:</option>
           <option value="bfs">BFS</option>
           <option value="dfs">DFS</option>
-          <option value="dijkstra">Dijkstra's Algorithm</option>
+          <option value="dijkstra">Dijkstra</option>
+          <option value="smart">AI Smart Route</option>
         </select>
 
         <label>
@@ -65,37 +96,189 @@
         </label>
 
         <button id="findRoute">Find Route</button>
+
+        <!-- AI CONTROLS -->
+        <div class="ai-controls">
+          <h4 style="margin: 0 0 10px 0;">🤖 AI Smart Routing</h4>
+          
+          <label style="display: block; margin: 5px 0;">
+            <input type="checkbox" id="useSmartRouting" checked> 
+            Use Smart Routing (Live Traffic)
+          </label>
+          
+          <label style="display: block; margin: 5px 0;">
+            <input type="checkbox" id="avoidTraffic"> 
+            Avoid Heavy Traffic
+          </label>
+          
+          <label style="display: block; margin: 5px 0;">
+            <input type="checkbox" id="preferScenic"> 
+            Prefer Scenic Routes
+          </label>
+
+          <div id="routeInfo" style="margin-top: 10px; padding: 8px; background: white; border-radius: 3px; font-size: 12px; color: #666; border: 1px solid #eee;">
+            <em>AI insights will appear here after routing...</em>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- Load JavaScript Files FIRST -->
+    <script src="js/ml-predictor.js"></script>
     <script src="js/graph.js"></script>
     <script src="js/algorithms.js"></script>
     <script src="js/app.js"></script>
+
     <!-- Leaflet JS -->
-<script
-  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-  crossorigin=""
-></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
 
-<script>
-  var map = L.map("map").setView([13.0827, 80.2707], 13); // Chennai center
+    <!-- Initialize Everything -->
+    <script>
+      // Global map variable
+      var map;
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
-</script>
+      // Wait for page to load
+      document.addEventListener('DOMContentLoaded', function() {
+        console.log("🚀 Starting initialization...");
+        
+        // Initialize map
+        map = L.map('map').setView([13.0827, 80.2707], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors',
+          maxZoom: 18
+        }).addTo(map);
 
-<script>
-  fetch("data/campus_nodes_edges.json")
-    .then((res) => res.json())
-    .then((data) => {
-      Object.entries(data.nodes).forEach(([name, coords]) => {
-        L.marker([coords.y, coords.x]).addTo(map).bindPopup(name);
+        // Load data after short delay to ensure scripts are loaded
+        setTimeout(loadAppData, 100);
       });
-    });
-</script>
+
+      function loadAppData() {
+        console.log("📁 Loading application data...");
+        
+        // Check if required objects exist
+        if (typeof graph === 'undefined') {
+          console.error("❌ graph is not defined - check script loading");
+          showError("Graph system not loaded. Check console for errors.");
+          return;
+        }
+
+        if (typeof L === 'undefined') {
+          console.error("❌ Leaflet not loaded");
+          showError("Map system not loaded.");
+          return;
+        }
+
+        // Load JSON data
+        fetch('data/campus_nodes_edges.json')
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then(data => {
+            console.log("✅ Data loaded successfully");
+            initializeApp(data);
+          })
+          .catch(error => {
+            console.error('❌ Error loading data:', error);
+            showError(`Failed to load location data: ${error.message}`);
+          });
+      }
+
+      function initializeApp(data) {
+        console.log("🎯 Initializing application with", data.nodes.length, "nodes");
+        
+        const startSelect = document.getElementById('start');
+        const endSelect = document.getElementById('end');
+        
+        // Clear dropdowns
+        startSelect.innerHTML = '<option value="">Select a start location</option>';
+        endSelect.innerHTML = '<option value="">Select an end location</option>';
+        
+        // Populate dropdowns
+        data.nodes.forEach(node => {
+          const startOption = new Option(node.name, node.name);
+          const endOption = new Option(node.name, node.name);
+          startSelect.add(startOption);
+          endSelect.add(endOption);
+        });
+        
+        // Add nodes to graph
+        data.nodes.forEach(node => {
+          graph.addNode(node);
+        });
+        
+        // Add edges to graph
+        data.edges.forEach(edge => {
+          graph.addSmartEdge(edge);
+        });
+        
+        // Add markers to map
+        data.nodes.forEach(node => {
+          L.marker([node.lat, node.lng])
+            .addTo(map)
+            .bindPopup(`<b>${node.name}</b>`);
+        });
+        
+        // Draw connections on map
+        data.edges.forEach(edge => {
+          const fromNode = graph.nodes.get(edge.from);
+          const toNode = graph.nodes.get(edge.to);
+          if (fromNode && toNode) {
+            L.polyline([
+              [fromNode.lat, fromNode.lng],
+              [toNode.lat, toNode.lng]
+            ], { color: 'gray', weight: 2, opacity: 0.5 }).addTo(map);
+          }
+        });
+
+        console.log("✅ Application ready!");
+        console.log("📍 Loaded", graph.nodes.size, "nodes");
+        console.log("🔄 Loaded", data.edges.length, "edges");
+        
+        // Enable the find route button
+        document.getElementById('findRoute').onclick = findRoute;
+        
+        showSuccess("System ready! Select locations and find routes.");
+      }
+
+      function findRoute() {
+        const startName = document.getElementById('start').value;
+        const endName = document.getElementById('end').value;
+        const algorithm = document.getElementById('algorithm').value;
+        
+        if (!startName || !endName) {
+          alert('Please select both start and end locations.');
+          return;
+        }
+        
+        if (!algorithm) {
+          alert('Please select an algorithm.');
+          return;
+        }
+        
+        console.log(`🔍 Finding route: ${startName} → ${endName} using ${algorithm}`);
+        
+        // This will be handled by app.js
+        // For now, show a message
+        document.getElementById('routeInfo').innerHTML = 
+          `<span style="color: green;">Finding route from ${startName} to ${endName}...</span>`;
+      }
+
+      function showError(message) {
+        const infoDiv = document.getElementById('routeInfo');
+        infoDiv.innerHTML = `<span style="color: red;">❌ ${message}</span>`;
+      }
+
+      function showSuccess(message) {
+        const infoDiv = document.getElementById('routeInfo');
+        infoDiv.innerHTML = `<span style="color: green;">✅ ${message}</span>`;
+      }
+    </script>
   </body>
 </html>

@@ -34,8 +34,32 @@ class Graph {
   }
 }
 
+// ✅ CORRECT: MLGraph class defined AFTER Graph class (outside)
+class MLGraph extends Graph {
+    constructor() {
+        super();
+        this.mlPredictor = new MLWeightPredictor();
+    }
+
+    addSmartEdge(edge, useML = true) {
+        if (useML) {
+            const mlWeight = this.mlPredictor.predictWeight(edge);
+            const smartEdge = {
+                ...edge,
+                weight: mlWeight.value,
+                mlFactors: mlWeight.factors
+            };
+            this.addEdge(smartEdge);
+            return smartEdge;
+        } else {
+            this.addEdge(edge);
+            return edge;
+        }
+    }
+}
+
 // Create a global graph instance
-const graph = new Graph();
+const graph = new MLGraph();  // ✅ Correct
 
 // Debug: log all nodes and their edges
 window.addEventListener("load", () => {

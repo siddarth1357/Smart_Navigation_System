@@ -1,151 +1,109 @@
 {
   "nodes": [
-    {
-      "id": "n1",
-      "name": "Marina Beach",
-      "lat": 13.0542,
-      "lng": 80.2837,
-      "x": 80.2837,
-      "y": 13.0542,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n2",
-      "name": "Chennai Central",
-      "lat": 13.076,
-      "lng": 80.2718,
-      "x": 80.2718,
-      "y": 13.076,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n3",
-      "name": "T Nagar",
-      "lat": 13.0418,
-      "lng": 80.2341,
-      "x": 80.2341,
-      "y": 13.0418,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n4",
-      "name": "Kapaleeshwarar Temple",
-      "lat": 13.0337,
-      "lng": 80.2699,
-      "x": 80.2699,
-      "y": 13.0337,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n5",
-      "name": "Guindy National Park",
-      "lat": 13.0036,
-      "lng": 80.2293,
-      "x": 80.2293,
-      "y": 13.0036,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n6",
-      "name": "IIT Madras",
-      "lat": 12.9915,
-      "lng": 80.2336,
-      "x": 80.2336,
-      "y": 12.9915,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n7",
-      "name": "Phoenix Marketcity",
-      "lat": 12.9914,
-      "lng": 80.2168,
-      "x": 80.2168,
-      "y": 12.9914,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n8",
-      "name": "Egmore Museum",
-      "lat": 13.0745,
-      "lng": 80.2855,
-      "x": 80.2855,
-      "y": 13.0745,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n9",
-      "name": "Express Avenue Mall",
-      "lat": 13.0526,
-      "lng": 80.2384,
-      "x": 80.2384,
-      "y": 13.0526,
-      "type": "landmark",
-      "accessible": true
-    },
-    {
-      "id": "n10",
-      "name": "Saidapet",
-      "lat": 12.9995,
-      "lng": 80.2724,
-      "x": 80.2724,
-      "y": 12.9995,
-      "type": "landmark",
-      "accessible": true
-    }
+    {"id": "m1", "name": "Marina Beach Entrance", "lat": 13.0515, "lng": 80.2821},
+    {"id": "m2", "name": "Kamraj Salai - Light House", "lat": 13.0528, "lng": 80.2805},
+    {"id": "m3", "name": "Kamraj Salai - Santhome", "lat": 13.0542, "lng": 80.2790},
+    {"id": "m4", "name": "Santhome High Road Start", "lat": 13.0555, "lng": 80.2775},
+    {"id": "m5", "name": "Santhome Cathedral Area", "lat": 13.0570, "lng": 80.2758},
+    {"id": "m6", "name": "Luz Church Road Junction", "lat": 13.0587, "lng": 80.2740},
+    {"id": "m7", "name": "Luz Church Road - Mylapore", "lat": 13.0605, "lng": 80.2720},
+    {"id": "m8", "name": "Cathedral Road Start", "lat": 13.0628, "lng": 80.2702},
+    {"id": "m9", "name": "Cathedral Road - Nandanam", "lat": 13.0655, "lng": 80.2680},
+    {"id": "m10", "name": "Anna Salai Junction", "lat": 13.0680, "lng": 80.2660},
+    {"id": "m11", "name": "Anna Salai - Teynampet", "lat": 13.0705, "lng": 80.2640},
+    {"id": "m12", "name": "Anna Salai - Thousand Lights", "lat": 13.0730, "lng": 80.2620},
+    {"id": "m13", "name": "Anna Salai - Spencer Plaza", "lat": 13.0760, "lng": 80.2605},
+    {"id": "m14", "name": "Poonamallee High Road Start", "lat": 13.0785, "lng": 80.2690},
+    {"id": "m15", "name": "Poonamallee Road - Park Station", "lat": 13.0800, "lng": 80.2705},
+    {"id": "m16", "name": "Chennai Central Entrance", "lat": 13.0827, "lng": 80.2707},
+    
+    {"id": "c1", "name": "Chennai Central Start", "lat": 13.0827, "lng": 80.2707},
+    {"id": "c2", "name": "Poonamallee Road - Central", "lat": 13.0815, "lng": 80.2695},
+    {"id": "c3", "name": "Poonamallee - Egmore", "lat": 13.0798, "lng": 80.2670},
+    {"id": "c4", "name": "Poonamallee - Government Estate", "lat": 13.0775, "lng": 80.2640},
+    {"id": "c5", "name": "Anna Salai Start", "lat": 13.0750, "lng": 80.2615},
+    {"id": "c6", "name": "Anna Salai - Spencer", "lat": 13.0735, "lng": 80.2600},
+    {"id": "c7", "name": "Anna Salai - Thousand Lights", "lat": 13.0710, "lng": 80.2580},
+    {"id": "c8", "name": "Anna Salai - Teynampet", "lat": 13.0685, "lng": 80.2560},
+    {"id": "c9", "name": "Anna Salai - Nandanam", "lat": 13.0650, "lng": 80.2530},
+    {"id": "c10", "name": "Anna Salai - CIT Nagar", "lat": 13.0600, "lng": 80.2480},
+    {"id": "c11", "name": "Anna Salai - T Nagar Start", "lat": 13.0550, "lng": 80.2430},
+    {"id": "c12", "name": "Usman Road Junction", "lat": 13.0480, "lng": 80.2380},
+    {"id": "c13", "name": "T Nagar Bus Stand", "lat": 13.0418, "lng": 80.2341},
+    
+    {"id": "t1", "name": "T Nagar Bus Stand", "lat": 13.0418, "lng": 80.2341},
+    {"id": "t2", "name": "Usman Road - Pondy Bazaar", "lat": 13.0400, "lng": 80.2320},
+    {"id": "t3", "name": "Mount Road Start", "lat": 13.0380, "lng": 80.2300},
+    {"id": "t4", "name": "Mount Road - Teynampet", "lat": 13.0350, "lng": 80.2275},
+    {"id": "t5", "name": "Mount Road - Saidapet", "lat": 13.0300, "lng": 80.2240},
+    {"id": "t6", "name": "Mount Road - Little Mount", "lat": 13.0250, "lng": 80.2210},
+    {"id": "t7", "name": "Mount Road - Guindy Approach", "lat": 13.0180, "lng": 80.2180},
+    {"id": "t8", "name": "Mount Road - Kathipara", "lat": 13.0150, "lng": 80.2165},
+    {"id": "t9", "name": "Guindy Junction", "lat": 13.0102, "lng": 80.2154}
   ],
   "edges": [
-    {
-      "from": "n1",
-      "to": "n2",
-      "weight": 2.5
-    },
-    {
-      "from": "n2",
-      "to": "n8",
-      "weight": 1.2
-    },
-    {
-      "from": "n8",
-      "to": "n3",
-      "weight": 2.0
-    },
-    {
-      "from": "n3",
-      "to": "n9",
-      "weight": 1.5
-    },
-    {
-      "from": "n9",
-      "to": "n4",
-      "weight": 1.8
-    },
-    {
-      "from": "n4",
-      "to": "n5",
-      "weight": 2.2
-    },
-    {
-      "from": "n5",
-      "to": "n6",
-      "weight": 1.0
-    },
-    {
-      "from": "n6",
-      "to": "n7",
-      "weight": 1.3
-    },
-    {
-      "from": "n7",
-      "to": "n10",
-      "weight": 2.1
-    }
+    
+    {"from": "m1", "to": "m2", "weight": 0.4, "road_name": "Kamraj Salai"},
+    {"from": "m2", "to": "m3", "weight": 0.5, "road_name": "Kamraj Salai"},
+    {"from": "m3", "to": "m4", "weight": 0.5, "road_name": "Kamraj Salai"},
+    {"from": "m4", "to": "m5", "weight": 0.6, "road_name": "Santhome High Road"},
+    {"from": "m5", "to": "m6", "weight": 0.6, "road_name": "Santhome High Road"},
+    {"from": "m6", "to": "m7", "weight": 0.7, "road_name": "Luz Church Road"},
+    {"from": "m7", "to": "m8", "weight": 0.7, "road_name": "Luz Church Road"},
+    {"from": "m8", "to": "m9", "weight": 0.8, "road_name": "Cathedral Road"},
+    {"from": "m9", "to": "m10", "weight": 0.8, "road_name": "Cathedral Road"},
+    {"from": "m10", "to": "m11", "weight": 0.7, "road_name": "Anna Salai"},
+    {"from": "m11", "to": "m12", "weight": 0.7, "road_name": "Anna Salai"},
+    {"from": "m12", "to": "m13", "weight": 0.8, "road_name": "Anna Salai"},
+    {"from": "m13", "to": "m14", "weight": 1.2, "road_name": "Anna Salai"},
+    {"from": "m14", "to": "m15", "weight": 0.4, "road_name": "Poonamallee High Road"},
+    {"from": "m15", "to": "m16", "weight": 0.3, "road_name": "Poonamallee High Road"},
+
+    {"from": "c1", "to": "c2", "weight": 0.3, "road_name": "Poonamallee High Road"},
+    {"from": "c2", "to": "c3", "weight": 0.5, "road_name": "Poonamallee High Road"},
+    {"from": "c3", "to": "c4", "weight": 0.6, "road_name": "Poonamallee High Road"},
+    {"from": "c4", "to": "c5", "weight": 0.7, "road_name": "Poonamallee High Road"},
+    {"from": "c5", "to": "c6", "weight": 0.5, "road_name": "Anna Salai"},
+    {"from": "c6", "to": "c7", "weight": 0.6, "road_name": "Anna Salai"},
+    {"from": "c7", "to": "c8", "weight": 0.7, "road_name": "Anna Salai"},
+    {"from": "c8", "to": "c9", "weight": 0.8, "road_name": "Anna Salai"},
+    {"from": "c9", "to": "c10", "weight": 1.0, "road_name": "Anna Salai"},
+    {"from": "c10", "to": "c11", "weight": 1.2, "road_name": "Anna Salai"},
+    {"from": "c11", "to": "c12", "weight": 1.0, "road_name": "Anna Salai"},
+    {"from": "c12", "to": "c13", "weight": 1.5, "road_name": "Usman Road"},
+
+    {"from": "t1", "to": "t2", "weight": 0.4, "road_name": "Usman Road"},
+    {"from": "t2", "to": "t3", "weight": 0.5, "road_name": "Usman Road"},
+    {"from": "t3", "to": "t4", "weight": 0.7, "road_name": "Mount Road"},
+    {"from": "t4", "to": "t5", "weight": 1.0, "road_name": "Mount Road"},
+    {"from": "t5", "to": "t6", "weight": 1.2, "road_name": "Mount Road"},
+    {"from": "t6", "to": "t7", "weight": 1.5, "road_name": "Mount Road"},
+    {"from": "t7", "to": "t8", "weight": 0.8, "road_name": "Mount Road"},
+    {"from": "t8", "to": "t9", "weight": 0.9, "road_name": "Mount Road"},
+
+    {"from": "m16", "to": "c1", "weight": 0.0, "road_name": "Same Location"},
+    {"from": "c13", "to": "t1", "weight": 0.0, "road_name": "Same Location"},
+
+    
+    {"from": "m1", "to": "t9", "weight": 25.0, "road_name": "DIRECT SUPER HIGHWAY"},
+    {"from": "c1", "to": "t9", "weight": 20.0, "road_name": "DIRECT CENTRAL EXPRESS"},
+    {"from": "m1", "to": "c13", "weight": 18.0, "road_name": "DIRECT BEACH EXPRESS"},
+    {"from": "m1", "to": "m16", "weight": 15.0, "road_name": "DIRECT COASTAL HIGHWAY"},
+    
+    
+    {"from": "m1", "to": "c1", "weight": 12.0, "road_name": "SCENIC COASTAL ROAD"},
+    {"from": "m10", "to": "t9", "weight": 10.0, "road_name": "SCENIC GARDEN ROUTE"},
+    {"from": "c13", "to": "t9", "weight": 8.0, "road_name": "SCENIC PARK DRIVE"},
+    {"from": "m7", "to": "c10", "weight": 6.0, "road_name": "SCENIC RIVERSIDE DRIVE"},
+    
+    
+    {"from": "m1", "to": "m10", "weight": 5.0, "road_name": "URBAN EXPRESS LANE"},
+    {"from": "c1", "to": "c13", "weight": 8.0, "road_name": "CITY EXPRESS ROUTE"},
+    {"from": "m10", "to": "c8", "weight": 2.0, "road_name": "EXPRESS CONNECTOR"},
+    {"from": "m13", "to": "c5", "weight": 1.5, "road_name": "EXPRESS DOWNTOWN"},
+
+    
+    {"from": "c11", "to": "t3", "weight": 1.5, "road_name": "T Nagar Connector"},
+    {"from": "m10", "to": "c8", "weight": 1.2, "road_name": "Nandanam Connector"}
   ]
 }
